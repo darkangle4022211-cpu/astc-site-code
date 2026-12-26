@@ -1,0 +1,342 @@
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--green">Internship application</p>
+    <h1>Apply for a placement.</h1>
+    <p class="lede">
+      One page. Tell us which role, what you can already do, and when you're free. We read
+      every application and reply either way.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-wrap">
+    <form id="intern-form" novalidate>
+
+      <div class="fs">
+        <h2 class="fs__h">The role</h2>
+        <div class="field">
+          <label for="role">Which internship <span class="req">required</span></label>
+          <select id="role" name="role" required aria-describedby="role-err"></select>
+          <p class="err" id="role-err" hidden>Choose the role you're applying for.</p>
+        </div>
+        <div class="rolecard" id="rolecard" hidden aria-live="polite">
+          <div class="rolecard__top">
+            <span class="pill" id="rc-type"></span>
+            <span class="rolecard__open" id="rc-open"></span>
+          </div>
+          <p class="rolecard__sum" id="rc-sum"></p>
+          <dl class="rolecard__meta">
+            <div><dt>Stipend</dt><dd id="rc-stipend"></dd></div>
+            <div><dt>Duration</dt><dd id="rc-dur"></dd></div>
+            <div><dt>Mode</dt><dd id="rc-mode"></dd></div>
+            <div><dt>Apply by</dt><dd id="rc-dl"></dd></div>
+          </dl>
+          <div class="rolecard__skills" id="rc-skills"></div>
+        </div>
+      </div>
+
+      <div class="fs">
+        <h2 class="fs__h">You</h2>
+        <div class="row">
+          <div class="field">
+            <label for="i-name">Full name <span class="req">required</span></label>
+            <input id="i-name" name="name" required autocomplete="name" aria-describedby="i-name-err" />
+            <p class="err" id="i-name-err" hidden>Please enter your full name.</p>
+          </div>
+          <div class="field">
+            <label for="i-email">Email <span class="req">required</span></label>
+            <input id="i-email" name="email" type="email" required autocomplete="email" aria-describedby="i-email-err" />
+            <p class="err" id="i-email-err" hidden>Enter a valid email address.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="i-phone">Phone / WhatsApp <span class="req">required</span></label>
+            <input id="i-phone" name="phone" type="tel" required placeholder="+92 300 0000000" aria-describedby="i-phone-err" />
+            <p class="err" id="i-phone-err" hidden>Enter a number we can reach you on.</p>
+          </div>
+          <div class="field">
+            <label for="i-inst">Institution</label>
+            <input id="i-inst" name="institution" placeholder="PTUT Lahore" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="i-prog">Degree / department</label>
+            <input id="i-prog" name="programme" placeholder="e.g. BS Software Engineering Technology" />
+          </div>
+          <div class="field">
+            <label for="i-year">Year of study</label>
+            <select id="i-year" name="year">
+              <option value="">Select…</option>
+              <option>1st year</option><option>2nd year</option>
+              <option>3rd year</option><option>4th year</option>
+              <option>Graduated</option><option>Not a student</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs">
+        <h2 class="fs__h">What you can do</h2>
+        <div class="field">
+          <label>Skills you'd claim confidently</label>
+          <div class="tags" id="skillbox" role="group" aria-label="Skills"></div>
+          <p class="hint">Tap the ones that apply. Not a filter — it helps us place you on the right team.</p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="i-portfolio">Portfolio / GitHub</label>
+            <input id="i-portfolio" name="portfolio" type="url" placeholder="https://github.com/…" />
+          </div>
+          <div class="field">
+            <label for="i-cv">CV link</label>
+            <input id="i-cv" name="cv" type="url" placeholder="Google Drive, Dropbox, LinkedIn…" />
+            <p class="hint">Paste a link \u2014 file upload comes with the storage bucket.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="i-why">Why this role? <span class="req">required</span></label>
+          <textarea id="i-why" name="why" rows="4" required maxlength="600"
+            placeholder="What draws you to this team, and what would you want to have built by the end?"
+            aria-describedby="i-why-err"></textarea>
+          <p class="hint"><span id="why-count">0</span>/600</p>
+          <p class="err" id="i-why-err" hidden>A couple of sentences is plenty — but we do need something.</p>
+        </div>
+      </div>
+
+      <div class="fs">
+        <h2 class="fs__h">Availability</h2>
+        <div class="row">
+          <div class="field">
+            <label for="i-start">Earliest start</label>
+            <input id="i-start" name="start" type="date" />
+          </div>
+          <div class="field">
+            <label for="i-hours">Hours per week <span class="req">required</span></label>
+            <select id="i-hours" name="hours" required aria-describedby="i-hours-err">
+              <option value="">Select…</option>
+              <option>10–15 (part time)</option>
+              <option>20–25 (half time)</option>
+              <option>35+ (full time)</option>
+            </select>
+            <p class="err" id="i-hours-err" hidden>Let us know roughly how much time you have.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="i-terms" name="terms" required />
+            <span>I confirm the details above are accurate and I'm available for the stated duration.</span>
+          </label>
+          <p class="err" id="i-terms-err" hidden>Please confirm before submitting.</p>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <span class="nav-row__sp"></span>
+        <button type="submit" class="btn btn--blue">Submit application</button>
+      </div>
+    </form>
+
+    <div class="done" id="i-done" hidden>
+      <div class="done__mark">✓</div>
+      <h2>Application received.</h2>
+      <p class="lede">Thanks — we've logged your application for <b id="i-done-role"></b>. You'll hear from us either way, to <b id="i-done-mail"></b>.</p>
+      <p class="hint">Your application is saved to the centre\u2019s system and appears in the admin panel straight away.</p>
+      <div class="btnrow">
+        <a class="btn btn--ghost" href="internships.html">Other openings</a>
+        <a class="btn btn--blue" href="admin.html">View in admin panel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.form-wrap{max-width:820px}
+.fs{border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-5);margin-bottom:var(--sp-4);background:var(--bg-lift)}
+.fs__h{font-family:var(--font-display);font-size:clamp(18px,2.2vw,22px);font-weight:600;letter-spacing:-.015em;
+  margin-bottom:var(--sp-5);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line-soft);max-width:none}
+.field{margin-bottom:var(--sp-4)}
+.fs .field:last-child{margin-bottom:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+label{display:block;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.req{font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-left:7px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],input:not([type]),select,textarea{
+  width:100%;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;font-size:15px;color:var(--ink);
+  transition:border-color var(--t-in) var(--ease),box-shadow var(--t-in) var(--ease);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,131,251,.16)}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red)}
+textarea{resize:vertical;line-height:1.55}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2378879E' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.hint{font-size:12.5px;color:var(--ink-faint);margin-top:7px}
+.err{font-size:12.5px;color:var(--red);margin-top:7px;font-weight:500}
+.check{display:flex;gap:11px;align-items:flex-start;font-weight:400;font-size:14.5px;cursor:pointer;line-height:1.5}
+.check input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--blue)}
+
+.rolecard{margin-top:var(--sp-4);background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:var(--sp-4);animation:rcIn 220ms var(--ease)}
+@keyframes rcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.rolecard__top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:var(--sp-3)}
+.rolecard__open{font-size:12px;color:var(--ink-faint)}
+.rolecard__sum{font-size:14px;color:var(--ink-soft);line-height:1.55}
+.rolecard__meta{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line-soft)}
+.rolecard__meta dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:3px}
+.rolecard__meta dd{font-size:13.5px;font-weight:500}
+.rolecard__skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-3)}
+.rolecard__skills span{font-size:11.5px;color:var(--ink-soft);background:var(--bg-raise);border:1px solid var(--line);padding:3px 9px;border-radius:6px}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tagb{background:transparent;border:1px solid var(--line);color:var(--ink-soft);border-radius:8px;padding:8px 13px;font-size:13px;cursor:pointer;
+  transition:color var(--t-in) var(--ease),border-color var(--t-in) var(--ease),background var(--t-in) var(--ease)}
+.tagb:hover{color:var(--ink);border-color:var(--ink-faint)}
+.tagb.is-on{background:var(--bg-raise);border-color:var(--green);color:var(--green)}
+
+.nav-row{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-5)}
+.nav-row__sp{flex:1}
+.done{text-align:center;padding:clamp(40px,8vw,80px) var(--sp-4)}
+.done__mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto var(--sp-5);
+  font-size:28px;color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);box-shadow:var(--glow-green)}
+.done h2{margin-inline:auto} .done .lede{margin-inline:auto}
+.done .btnrow{display:flex;gap:var(--sp-3);justify-content:center;margin-top:var(--sp-6);flex-wrap:wrap}
+.done .hint{max-width:52ch;margin:var(--sp-4) auto 0;display:inline-block}
+@media (max-width:660px){.row{grid-template-columns:1fr}.rolecard__meta{grid-template-columns:1fr 1fr}}
+</style>
+
+<script>
+(function(){
+  var f=document.getElementById('intern-form'); if(!f) return;
+  var D=window.ASTC_DATA||{internships:[]};
+  var sel=document.getElementById('role'), card=document.getElementById('rolecard');
+  var picked=[];
+
+  var live = D.internships.filter(function(r){return r.published!==false});
+  sel.innerHTML='<option value="">Select a role…</option>';
+  live.forEach(function(r){
+    var o=document.createElement('option'); o.value=r.id;
+    o.textContent=r.title+' — '+r.type+' · '+r.duration;
+    sel.appendChild(o);
+  });
+
+  function role(){ return live.find(function(r){return r.id===sel.value}); }
+  function paint(){
+    var r=role();
+    card.hidden=!r; if(!r) return;
+    var t=document.getElementById('rc-type');
+    t.textContent=r.type;
+    t.className='pill pill--'+(r.type==='Paid'?'green':'blue');
+    document.getElementById('rc-open').textContent=r.openings+' openings';
+    document.getElementById('rc-sum').textContent=r.summary;
+    document.getElementById('rc-stipend').textContent=r.stipend;
+    document.getElementById('rc-dur').textContent=r.duration;
+    document.getElementById('rc-mode').textContent=r.mode;
+    document.getElementById('rc-dl').textContent=r.deadline;
+    document.getElementById('rc-skills').innerHTML=r.skills.map(function(s){return '<span>'+s+'</span>'}).join('');
+    // skill chips seeded from the role, so the choice is contextual
+    var box=document.getElementById('skillbox');
+    var extra=['Python','JavaScript','React','SQL','Figma','Linux','Excel','Writing'];
+    var all=r.skills.concat(extra.filter(function(x){return r.skills.indexOf(x)<0})).slice(0,12);
+    box.innerHTML='';
+    all.forEach(function(s){
+      var b=document.createElement('button');
+      b.type='button'; b.className='tagb'; b.textContent=s;
+      if(picked.indexOf(s)>=0) b.classList.add('is-on');
+      b.addEventListener('click',function(){
+        var i=picked.indexOf(s);
+        if(i>=0){picked.splice(i,1);b.classList.remove('is-on');}
+        else{picked.push(s);b.classList.add('is-on');}
+      });
+      box.appendChild(b);
+    });
+  }
+  sel.addEventListener('change',paint);
+  var qr=new URLSearchParams(location.search).get('role');
+  if(qr){ sel.value=qr; }
+  paint();
+
+  // Refresh the role list when the live published set arrives.
+  window.addEventListener('astc:data', function(e){
+    D = e.detail;
+    var keep = sel.value;
+    live = D.internships.filter(function(r){return r.published!==false});
+    sel.innerHTML='<option value="">Select a role…</option>';
+    live.forEach(function(r){
+      var o=document.createElement('option'); o.value=r.id;
+      o.textContent=r.title+' — '+r.type+' · '+r.duration;
+      sel.appendChild(o);
+    });
+    if(keep) sel.value=keep;
+    paint();
+  });
+
+  var why=document.getElementById('i-why');
+  why.addEventListener('input',function(){document.getElementById('why-count').textContent=why.value.length});
+
+  function bad(el,errId,isBad){
+    var p=document.getElementById(errId); if(p) p.hidden=!isBad;
+    if(el) el.setAttribute('aria-invalid',isBad?'true':'false');
+    return isBad;
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var n=document.getElementById('i-name'), em=document.getElementById('i-email'),
+        ph=document.getElementById('i-phone'), hr=document.getElementById('i-hours'),
+        tm=document.getElementById('i-terms');
+    var errs=[
+      bad(sel,'role-err',!sel.value),
+      bad(n,'i-name-err',n.value.trim().length<2),
+      bad(em,'i-email-err',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)),
+      bad(ph,'i-phone-err',ph.value.replace(/\D/g,'').length<10),
+      bad(why,'i-why-err',why.value.trim().length<10),
+      bad(hr,'i-hours-err',!hr.value),
+      bad(tm,'i-terms-err',!tm.checked)
+    ];
+    if(errs.some(Boolean)){
+      var first=f.querySelector('[aria-invalid=true]');
+      if(first){ first.focus(); first.scrollIntoView({block:'center',behavior:'smooth'}); }
+      return;
+    }
+    var r=role();
+    var btn=f.querySelector('button[type=submit]');
+    var body={
+      kind:'internship', name:n.value, email:em.value, phone:ph.value,
+      targetId:r?r.id:'', targetName:r?r.title:'', fee:r?r.stipend:'',
+      payload:{
+        institution:document.getElementById('i-inst').value,
+        programme:document.getElementById('i-prog').value,
+        year:document.getElementById('i-year').value,
+        skills:picked.join(', '),
+        portfolio:document.getElementById('i-portfolio').value,
+        cv:document.getElementById('i-cv').value,
+        why:why.value,
+        earliestStart:document.getElementById('i-start').value,
+        hoursPerWeek:hr.value
+      }
+    };
+
+    btn.disabled=true; btn.textContent='Submitting…';
+    fetch('/api/submissions',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+    }).then(function(rr){ return rr.json().then(function(j){ return {ok:rr.ok, j:j}; }); })
+      .then(function(res){
+        if(!res.ok) throw new Error(res.j && res.j.detail || res.j && res.j.error || 'Submission failed');
+        document.getElementById('i-done-role').textContent=body.targetName;
+        document.getElementById('i-done-mail').textContent=body.email;
+        f.hidden=true; document.getElementById('i-done').hidden=false;
+        window.scrollTo({top:0,behavior:'smooth'});
+      })
+      .catch(function(err){
+        btn.disabled=false; btn.textContent='Submit application';
+        var box=document.getElementById('i-submit-err');
+        if(!box){
+          box=document.createElement('p'); box.className='err'; box.id='i-submit-err';
+          box.style.marginTop='12px';
+          f.querySelector('.nav-row').insertAdjacentElement('beforebegin',box);
+        }
+        box.hidden=false;
+        box.textContent='Could not submit: '+err.message+' — please try again.';
+      });
+  });
+})();
+</script>

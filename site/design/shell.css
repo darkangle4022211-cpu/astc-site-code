@@ -1,0 +1,315 @@
+/* ============================================================================
+   ASTC design system — neon-on-black, derived from the logo artwork.
+
+   Every accent below is sampled from the logo itself, then split by ROLE:
+   the "hot" variants are the ones that clear WCAG AA as text on our surfaces,
+   the "core" variants are the ones dark enough to carry white text as button
+   surfaces. Same family, two jobs — that split is what keeps the neon look
+   readable instead of decorative.
+   ============================================================================ */
+
+/* Cascade order is declared before anything else: the scroll-world engine
+   injects its CSS inside `@layer sw`, and an UNLAYERED rule always beats a
+   layered one regardless of specificity. Without this, a plain `*` reset
+   silently destroys the engine's entire box model. */
+@layer base, sw;
+
+:root{
+  /* surfaces */
+  --bg:#05070C;
+  --bg-lift:#0B0F17;
+  --bg-card:#0F141E;
+  --bg-raise:#141A26;
+  --line:#1B2331;
+  --line-soft:#151C28;
+
+  /* ink */
+  --ink:#F2F5FA;
+  --ink-soft:#9AA7BD;
+  --ink-faint:#78879E;
+
+  /* accents as INK (pass AA on --bg and --bg-card) */
+  --red:#FD2823;
+  --green:#52DA93;
+  --blue:#0183FB;
+
+  /* accents as SURFACE (carry white text) */
+  --red-solid:#BB0200;
+  --red-solid-hi:#D40603;
+  --blue-solid:#0031BE;
+  --blue-solid-hi:#0043D8;
+
+  /* glow — the logo's signature */
+  --glow-red:0 0 22px rgba(253,40,35,.38);
+  --glow-green:0 0 22px rgba(82,218,147,.32);
+  --glow-blue:0 0 22px rgba(1,131,251,.38);
+
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px;
+  --sp-5:32px; --sp-6:48px; --sp-7:64px; --sp-8:96px; --sp-9:140px;
+
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1280px;
+  --r:14px;
+
+  /* Motion. Curves are the strong ones from the standards — the built-in CSS
+     easings are too weak to read as intentional. Never ease-in on UI: it
+     starts slow and delays the exact moment the user is watching. */
+  --ease:cubic-bezier(.23,1,.32,1);          /* strong ease-out — entering/exiting */
+  --ease-in-out:cubic-bezier(.77,0,.175,1);  /* on-screen movement */
+  --ease-drawer:cubic-bezier(.32,.72,0,1);   /* iOS-like drawer */
+  --t-hover:150ms;   /* seen tens of times a day — must not feel sluggish */
+  --t-in:220ms;      /* occasional UI: dropdowns, panels */
+  --t-out:140ms;     /* exit is always faster than enter */
+}
+
+@layer base{
+  *{box-sizing:border-box;margin:0;padding:0}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+}
+
+/* `hidden` must actually hide. The UA stylesheet's [hidden]{display:none} is
+   trivially overridden by any author `display` rule — .drawer{display:flex}
+   beat it and rendered the editor open on page load. !important is correct
+   here: `hidden` is a state assertion, not a style suggestion. */
+[hidden]{display:none !important}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+}
+main{flex:1}
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:5px}
+::selection{background:rgba(1,131,251,.3)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);width:100%}
+
+/* ---------------------------------------------------------------- type */
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(36px,6vw,74px)}
+h2{font-size:clamp(28px,4.2vw,54px);max-width:20ch}
+h3{font-size:clamp(18px,1.8vw,23px);line-height:1.25;letter-spacing:-.01em}
+p{line-height:1.65}
+
+.eyebrow{
+  font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:var(--sp-4);
+}
+.eyebrow::before{content:'';width:24px;height:2px;background:currentColor;border-radius:2px;box-shadow:var(--glow-blue)}
+.eyebrow--red{color:var(--red)} .eyebrow--red::before{box-shadow:var(--glow-red)}
+.eyebrow--green{color:var(--green)} .eyebrow--green::before{box-shadow:var(--glow-green)}
+.eyebrow--center{justify-content:center}
+
+.lede{font-size:clamp(16px,1.3vw,18.5px);line-height:1.68;color:var(--ink-soft);max-width:64ch;margin-top:var(--sp-4)}
+.section{padding-block:clamp(64px,10vw,var(--sp-9))}
+
+/* ------------------------------------------------------------- header */
+.hdr{
+  position:sticky;top:0;z-index:80;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line-soft);
+}
+.hdr__in{display:flex;align-items:center;gap:var(--sp-5);height:66px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand img{height:34px;width:auto}
+.brand b{font-family:var(--font-display);font-size:16.5px;font-weight:700;letter-spacing:.04em}
+.brand span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-top:1px}
+
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav a{
+  font-size:14px;font-weight:500;color:var(--ink-soft);
+  padding:8px 13px;border-radius:9px;
+  transition:color var(--t-hover) ease,background var(--t-hover) ease;
+}
+.nav a:hover{color:var(--ink);background:var(--bg-card)}
+.nav a[aria-current=page]{color:var(--ink);background:var(--bg-raise)}
+.hdr .btn{margin-left:var(--sp-3)}
+
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:9px;width:40px;height:40px;cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:17px;height:1.5px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:17px;height:1.5px;background:var(--ink)}
+.burger span::before{top:-5.5px} .burger span::after{top:5.5px}
+
+/* -------------------------------------------------------------- buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 22px;border-radius:11px;
+  font-family:var(--font-display);font-size:14.5px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:background var(--t-in) var(--ease),border-color var(--t-in) var(--ease),
+             box-shadow var(--t-in) var(--ease),transform 90ms var(--ease);
+}
+.btn:active{transform:scale(.975)}
+.btn--primary{background:var(--red-solid);color:#fff}
+.btn--primary:hover{background:var(--red-solid-hi);box-shadow:var(--glow-red)}
+.btn--blue{background:var(--blue-solid);color:#fff}
+.btn--blue:hover{background:var(--blue-solid-hi);box-shadow:var(--glow-blue)}
+.btn--ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn--ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn--sm{min-height:36px;padding:0 15px;font-size:13px;border-radius:9px}
+
+/* ---------------------------------------------------------------- cards */
+.card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--sp-5);position:relative;
+  transition:border-color var(--t-hover) ease,transform var(--t-hover) var(--ease);
+}
+.card--lift:hover{transform:translateY(-3px)}
+.grid{display:grid;gap:var(--sp-4)}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.grid--2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.grid--4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-faint);
+}
+.pill--red{color:var(--red);border-color:color-mix(in srgb,var(--red) 34%,transparent)}
+.pill--green{color:var(--green);border-color:color-mix(in srgb,var(--green) 34%,transparent)}
+.pill--blue{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 34%,transparent)}
+
+/* accent hairline that reads as the logo's neon edge */
+.edge{position:relative;overflow:hidden}
+.edge::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:var(--accent,var(--blue));box-shadow:0 0 14px var(--accent,var(--blue))}
+.edge--red{--accent:var(--red)} .edge--green{--accent:var(--green)} .edge--blue{--accent:var(--blue)}
+
+/* --------------------------------------------------------------- footer */
+.ftr{border-top:1px solid var(--line);padding-block:var(--sp-7) var(--sp-5);margin-top:var(--sp-8)}
+.ftr__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--sp-5)}
+.ftr h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:var(--sp-3);font-family:var(--font-body)}
+.ftr ul{list-style:none;display:grid;gap:9px}
+.ftr ul a{font-size:14px;color:var(--ink-soft);transition:color var(--t-hover) ease}
+.ftr ul a:hover{color:var(--blue)}
+.ftr__note{font-size:12.5px;color:var(--ink-faint);line-height:1.6;max-width:38ch;margin-top:var(--sp-3)}
+.ftr__base{margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;font-size:12.5px;color:var(--ink-faint)}
+
+/* ------------------------------------------------------------ page head */
+.phead{padding-block:clamp(52px,8vw,110px) clamp(32px,5vw,56px);border-bottom:1px solid var(--line-soft);position:relative;overflow:hidden}
+.phead::after{
+  content:'';position:absolute;inset:auto 0 -60% 0;height:120%;pointer-events:none;
+  background:radial-gradient(58% 52% at 76% 8%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 68%),
+             radial-gradient(46% 44% at 12% 96%,color-mix(in srgb,var(--red) 10%,transparent),transparent 66%);
+}
+.phead .wrap{position:relative;z-index:1}
+
+/* ---------------------------------------------------------- placeholder */
+[data-ph]{position:relative}
+[data-ph]::after{
+  content:'DUMMY DATA';position:absolute;top:-8px;right:-4px;z-index:5;
+  font-size:8px;font-weight:700;letter-spacing:.14em;
+  background:var(--green);color:#04170C;padding:2px 6px;border-radius:3px;
+  pointer-events:none;
+}
+body.hide-ph [data-ph]::after{display:none}
+
+/* --------------------------------------------------------------- tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl caption{text-align:left;color:var(--ink-faint);font-size:12.5px;padding-bottom:var(--sp-3)}
+.tbl th{text-align:left;font-family:var(--font-display);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);line-height:1.5;vertical-align:top}
+.tbl tbody tr{transition:background var(--t-hover) ease}
+.tbl tbody tr:hover{background:var(--bg-lift)}
+
+
+/* ============================================================================
+   MOTION LAYER
+   Applied per the emil-design-eng frequency table. Anything a user sees tens of
+   times a day is deliberately NOT animated or barely animated; entrance motion
+   is reserved for marketing surfaces where it is seen occasionally.
+
+   Everything here is transform/opacity only — those skip layout and paint and
+   run on the GPU. The scroll reveal deliberately does NOT use the upstream
+   clip-path recipe, because clip-path would slice the neon glow off the card
+   edges, and that glow is the brand.
+   ============================================================================ */
+
+/* No-JS and reduced-motion users must never lose content. Reveal styles only
+   apply once the inline boot script has set .js on <html>, so without JS
+   everything renders visible and static. */
+.js [data-reveal]{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 460ms var(--ease), transform 460ms var(--ease);
+  will-change:opacity, transform;
+}
+.js [data-reveal].in{opacity:1;transform:none;will-change:auto}
+
+/* Stagger within a group. Delay is not a transform, so setting it per child
+   costs nothing — unlike driving child transforms from a parent variable,
+   which forces a style recalc across every child. Capped at 6: beyond that the
+   last card waits long enough to feel broken rather than choreographed. */
+.js [data-reveal]:nth-child(2){transition-delay:60ms}
+.js [data-reveal]:nth-child(3){transition-delay:120ms}
+.js [data-reveal]:nth-child(4){transition-delay:180ms}
+.js [data-reveal]:nth-child(5){transition-delay:240ms}
+.js [data-reveal]:nth-child(n+6){transition-delay:300ms}
+
+/* Page enter. Short, and marketing surfaces only — the admin panel and the
+   forms are task surfaces where a fade on every load reads as latency. */
+.js body[data-motion=marketing] main{
+  animation:pageIn 340ms var(--ease) both;
+}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Form steps: directional, so moving forward and back feel like travel in
+   opposite directions rather than the same generic fade. Transitions rather
+   than keyframes because a user can hit Back mid-flight and a transition
+   retargets from its current position where a keyframe would restart. */
+.step{
+  display:none;
+  opacity:0;
+  transition:opacity 240ms var(--ease), transform 240ms var(--ease);
+}
+.step.is-on{display:block;opacity:1;transform:none}
+.step.enter-fwd{transform:translateX(18px)}
+.step.enter-back{transform:translateX(-18px)}
+
+/* The step rail marks progress; the tick earns a little celebration because a
+   user sees it four times total, not four times an hour. */
+.steps li span{transition:background var(--t-in) var(--ease),border-color var(--t-in) var(--ease),color var(--t-in) var(--ease),transform var(--t-in) var(--ease)}
+.steps li.done span{transform:scale(1.04)}
+
+/* Reduced motion: strip movement, keep the content. Reveal must resolve to
+   fully visible or the page is empty for these users. */
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .js body[data-motion=marketing] main{animation:none}
+  .step{transition:none}
+}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width:1000px){
+  .ftr__grid{grid-template-columns:1fr 1fr}
+  .grid--2{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav{
+    display:none;position:fixed;inset:66px 0 auto 0;flex-direction:column;gap:0;
+    background:var(--bg-lift);border-bottom:1px solid var(--line);padding:var(--sp-3);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:13px;border-radius:10px;font-size:15px}
+  .burger{display:flex}
+  .hdr .btn{display:none}
+}
+@media (max-width:620px){
+  .ftr__grid{grid-template-columns:1fr}
+  .tbl{display:block;overflow-x:auto;white-space:nowrap}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}

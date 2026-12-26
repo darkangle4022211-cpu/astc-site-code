@@ -1,0 +1,20 @@
+Sorting Algorithms Overview
+
+Quicksort is a divide and conquer algorithm. It picks an element as a pivot and
+partitions the array around the pivot. The average-case time complexity of
+quicksort is O(n log n), while the worst case is O(n squared) when the pivot is
+consistently the smallest or largest element.
+
+Merge sort also follows divide and conquer. It divides the input array into two
+halves, sorts them recursively, and then merges the sorted halves. Merge sort
+guarantees O(n log n) in all cases but requires O(n) auxiliary space.
+
+Bubble sort repeatedly steps through the list and swaps adjacent elements that
+are in the wrong order. It is simple but inefficient, with O(n squared) time
+complexity, and is rarely used in production systems.
+
+Hash Tables
+
+A hash table stores key value pairs and provides average constant time lookup.
+Collisions are resolved using chaining or open addressing. The load factor
+determines when the table should be resized.

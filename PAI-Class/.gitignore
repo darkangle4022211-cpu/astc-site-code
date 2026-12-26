@@ -1,0 +1,35 @@
+.env
+.env.local
+.env.*
+!.env.example
+
+# Application storage
+ptut-lms/storage/
+ptut-lms/storage/*
+
+# Uploaded files and runtime data
+ptut-lms/public/uploads/
+ptut-lms/storage/sessions/
+ptut-lms/storage/logs/
+ptut-lms/storage/uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/project files
+.vscode/
+.idea/
+
+# Composer
+/vendor/
+
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# PHPStorm
+*.iml

@@ -1,0 +1,513 @@
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow">Enrolment · Summer 2026</p>
+    <h1>Enrol in a program.</h1>
+    <p class="lede">
+      Four steps, about three minutes. Your answers save as you go, so you can close this
+      and come back. Nothing is charged here — we confirm your place by email first.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-wrap">
+
+    <ol class="steps" aria-label="Progress">
+      <li class="is-on" data-s="1"><span>1</span>Program</li>
+      <li data-s="2"><span>2</span>About you</li>
+      <li data-s="3"><span>3</span>Background</li>
+      <li data-s="4"><span>4</span>Review</li>
+    </ol>
+
+    <form id="enrol" novalidate>
+
+      <!-- ─────────────── STEP 1 ─────────────── -->
+      <fieldset class="step is-on" data-s="1">
+        <legend class="step__h">Which program?</legend>
+        <p class="step__sub">Pick one. You can stack another credential later.</p>
+
+        <div class="field">
+          <label for="tier">Credential tier</label>
+          <div class="seg" role="radiogroup" aria-label="Credential tier">
+            <button type="button" class="seg__b is-on" data-tier="all">All</button>
+            <button type="button" class="seg__b" data-tier="short">Short course</button>
+            <button type="button" class="seg__b" data-tier="micro">Micro-cert</button>
+            <button type="button" class="seg__b" data-tier="nano">Nano-degree</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="program">Program <span class="req">required</span></label>
+          <select id="program" name="program" required aria-describedby="program-err"></select>
+          <p class="err" id="program-err" hidden>Choose the program you want to enrol in.</p>
+          <p class="hint" id="program-hint"></p>
+        </div>
+
+        <div class="field">
+          <label for="applicant">You are <span class="req">required</span></label>
+          <select id="applicant" name="applicant" required>
+            <option value="ptut">A PTUT student</option>
+            <option value="outside">A student at another institution</option>
+            <option value="pro">An industry professional</option>
+            <option value="faculty">PTUT faculty</option>
+          </select>
+        </div>
+
+        <div class="field" id="group-field">
+          <label class="check">
+            <input type="checkbox" id="group" name="group" />
+            <span>Enrolling as a group of three PTUT students <em>— PKR 5,500 each instead of 6,500</em></span>
+          </label>
+        </div>
+
+        <div class="quote" id="quote" aria-live="polite">
+          <div class="quote__row"><span>Program fee</span><b id="q-fee">—</b></div>
+          <div class="quote__row quote__row--sub" id="q-note-row" hidden><span id="q-note"></span></div>
+        </div>
+      </fieldset>
+
+      <!-- ─────────────── STEP 2 ─────────────── -->
+      <fieldset class="step" data-s="2">
+        <legend class="step__h">About you</legend>
+        <p class="step__sub">We use this to confirm your place and send the schedule.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="fname">Full name <span class="req">required</span></label>
+            <input id="fname" name="fname" required autocomplete="name" aria-describedby="fname-err" />
+            <p class="err" id="fname-err" hidden>Please enter your full name.</p>
+          </div>
+          <div class="field">
+            <label for="cnic">CNIC / student ID</label>
+            <input id="cnic" name="cnic" inputmode="numeric" placeholder="35202-0000000-0" />
+            <p class="hint">Optional now, required at registration.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Email <span class="req">required</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-err" />
+            <p class="err" id="email-err" hidden>Enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp <span class="req">required</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+92 300 0000000" aria-describedby="phone-err" />
+            <p class="err" id="phone-err" hidden>Enter a phone number we can reach you on.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="dept">Department / field</label>
+            <input id="dept" name="dept" placeholder="e.g. Software Engineering Technology" />
+          </div>
+          <div class="field">
+            <label for="semester">Year / semester</label>
+            <input id="semester" name="semester" placeholder="e.g. 5th semester" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ─────────────── STEP 3 ─────────────── -->
+      <fieldset class="step" data-s="3">
+        <legend class="step__h">Background</legend>
+        <p class="step__sub">Be honest — cohorts are grouped by starting level, not filtered by it.</p>
+
+        <div class="field">
+          <label>Experience with this subject <span class="req">required</span></label>
+          <div class="opts" role="radiogroup" aria-label="Experience level">
+            <label class="opt"><input type="radio" name="level" value="none" required /><span><b>Complete beginner</b>Never touched it.</span></label>
+            <label class="opt"><input type="radio" name="level" value="some" /><span><b>Some exposure</b>Tutorials, a course, or light use.</span></label>
+            <label class="opt"><input type="radio" name="level" value="working" /><span><b>Working knowledge</b>I use it, want to go deeper.</span></label>
+            <label class="opt"><input type="radio" name="level" value="pro" /><span><b>Professional</b>I do this for a living.</span></label>
+          </div>
+          <p class="err" id="level-err" hidden>Pick the option closest to where you are.</p>
+        </div>
+
+        <div class="field">
+          <label for="laptop">Will you bring a laptop? <span class="req">required</span></label>
+          <select id="laptop" name="laptop" required>
+            <option value="">Select…</option>
+            <option value="yes">Yes, my own</option>
+            <option value="lab">No — I need a lab machine</option>
+          </select>
+          <p class="hint">Sessions are build-first. Every seat needs a machine.</p>
+        </div>
+
+        <div class="field">
+          <label for="goal">What do you want to walk out with?</label>
+          <textarea id="goal" name="goal" rows="3" maxlength="400" placeholder="A deployed project, a job change, a specific skill…"></textarea>
+          <p class="hint"><span id="goal-count">0</span>/400</p>
+        </div>
+
+        <div class="field">
+          <label for="hear">How did you hear about ASTC?</label>
+          <select id="hear" name="hear">
+            <option value="">Select…</option>
+            <option>Department or faculty member</option>
+            <option>A friend or classmate</option>
+            <option>Social media</option>
+            <option>PTUT website</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <!-- ─────────────── STEP 4 ─────────────── -->
+      <fieldset class="step" data-s="4">
+        <legend class="step__h">Review and submit</legend>
+        <p class="step__sub">Check it over. You'll get a confirmation email within two working days.</p>
+        <dl class="review" id="review"></dl>
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="terms" name="terms" required />
+            <span>I confirm the details above are correct and I can attend the June–July 2026 intake.</span>
+          </label>
+          <p class="err" id="terms-err" hidden>Please confirm before submitting.</p>
+        </div>
+      </fieldset>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn--ghost" id="back" hidden>Back</button>
+        <span class="nav-row__sp"></span>
+        <span class="saved" id="saved" hidden>Draft saved</span>
+        <button type="button" class="btn btn--blue" id="next">Continue</button>
+        <button type="submit" class="btn btn--primary" id="submit" hidden>Submit enrolment</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="done__mark">✓</div>
+      <h2>Enrolment received.</h2>
+      <p class="lede">We've logged your application for <b id="done-prog"></b>. Confirmation goes to <b id="done-mail"></b> within two working days.</p>
+      <p class="hint">Your application is saved to the centre\u2019s system and appears in the admin panel straight away.</p>
+      <div class="btnrow">
+        <a class="btn btn--ghost" href="programs.html">Back to programs</a>
+        <a class="btn btn--blue" href="admin.html">View in admin panel</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.form-wrap{max-width:860px}
+.steps{list-style:none;display:flex;gap:0;margin-bottom:var(--sp-7);counter-reset:s;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-faint);font-weight:500;padding-right:var(--sp-4);position:relative}
+.steps li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-family:var(--font-display);font-size:12px;font-weight:600;flex:none;transition:background var(--t-in) var(--ease),border-color var(--t-in) var(--ease),color var(--t-in) var(--ease)}
+.steps li.is-on{color:var(--ink)}
+.steps li.is-on span{background:var(--blue-solid);border-color:var(--blue-solid);color:#fff}
+.steps li.done span{background:transparent;border-color:var(--green);color:var(--green)}
+.steps li.done span::after{content:'✓'}
+.steps li.done span{font-size:0}
+.steps li.done span::after{font-size:13px}
+
+.step{border:0;display:none}
+.step.is-on{display:block;animation:stepIn 260ms var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step__h{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.02em;padding:0}
+.step__sub{color:var(--ink-soft);font-size:15px;margin:10px 0 var(--sp-6)}
+
+.field{margin-bottom:var(--sp-5)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+label{display:block;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.req{font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-left:7px}
+input[type=text],input[type=email],input[type=tel],input:not([type]),select,textarea{
+  width:100%;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;font-size:15px;color:var(--ink);
+  transition:border-color var(--t-in) var(--ease),box-shadow var(--t-in) var(--ease);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,131,251,.16)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--red)}
+textarea{resize:vertical;line-height:1.55}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2378879E' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.hint{font-size:12.5px;color:var(--ink-faint);margin-top:7px}
+.err{font-size:12.5px;color:var(--red);margin-top:7px;font-weight:500}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg__b{background:transparent;border:1px solid var(--line);color:var(--ink-soft);border-radius:9px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;transition:color var(--t-in) var(--ease),border-color var(--t-in) var(--ease),background var(--t-in) var(--ease)}
+.seg__b:hover{color:var(--ink);border-color:var(--ink-faint)}
+.seg__b.is-on{background:var(--bg-raise);border-color:var(--blue);color:var(--blue)}
+
+.check{display:flex;gap:11px;align-items:flex-start;font-weight:400;font-size:14.5px;cursor:pointer;line-height:1.5}
+.check input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.check em{font-style:normal;color:var(--ink-faint)}
+
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--line);border-radius:11px;padding:14px;cursor:pointer;font-weight:400;margin:0;
+  transition:border-color var(--t-in) var(--ease),background var(--t-in) var(--ease)}
+.opt:hover{border-color:var(--ink-faint)}
+.opt input{width:17px;height:17px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.opt span{display:block;font-size:14px;color:var(--ink-soft);line-height:1.45}
+.opt b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px;font-weight:600}
+.opt:has(input:checked){border-color:var(--blue);background:var(--bg-raise)}
+
+.quote{background:var(--bg-lift);border:1px solid var(--line);border-radius:12px;padding:var(--sp-4) var(--sp-5);margin-top:var(--sp-6)}
+.quote__row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.quote__row span{font-size:13.5px;color:var(--ink-soft)}
+.quote__row b{font-family:var(--font-display);font-size:clamp(20px,2.6vw,26px);font-weight:600;color:var(--ink)}
+.quote__row--sub{margin-top:9px;padding-top:9px;border-top:1px solid var(--line-soft)}
+.quote__row--sub span{font-size:12.5px;color:var(--green)}
+
+.review{display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:var(--sp-6)}
+.review div{display:grid;grid-template-columns:190px 1fr;gap:var(--sp-4);padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.review dt{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+.review dd{font-size:14.5px;color:var(--ink)}
+
+.nav-row{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-7);padding-top:var(--sp-5);border-top:1px solid var(--line)}
+.nav-row__sp{flex:1}
+.saved{font-size:12.5px;color:var(--green);opacity:0;transition:opacity var(--t-out) var(--ease)}
+.saved.show{opacity:1}
+
+.done{text-align:center;padding:clamp(40px,8vw,80px) var(--sp-4)}
+.done__mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto var(--sp-5);
+  font-size:28px;color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);box-shadow:var(--glow-green)}
+.done h2{margin-inline:auto} .done .lede{margin-inline:auto}
+.done .btnrow{display:flex;gap:var(--sp-3);justify-content:center;margin-top:var(--sp-6);flex-wrap:wrap}
+.done .hint{max-width:52ch;margin:var(--sp-4) auto 0;display:inline-block}
+
+@media (max-width:660px){
+  .row{grid-template-columns:1fr}
+  .review div{grid-template-columns:1fr;gap:3px}
+  .steps li{padding-right:var(--sp-3);font-size:0}
+  .steps li.is-on{font-size:13px}
+}
+</style>
+
+<script>
+(function(){
+  var f=document.getElementById('enrol'); if(!f) return;
+  var KEY='astc.enrol.draft', step=1, MAX=4;
+  var progSel=document.getElementById('program'), hint=document.getElementById('program-hint');
+  var DATA = window.ASTC_DATA || {programs:[],shortCourseFees:[]};
+  var FEE={ptut:6500,outside:7500,pro:9000,faculty:6500};
+
+  function fmt(n){return 'PKR '+n.toLocaleString('en-US');}
+
+  // ---- populate programs -------------------------------------------------
+  function fillPrograms(tier){
+    progSel.innerHTML='<option value="">Select a program…</option>';
+    DATA.programs.filter(function(p){return p.published!==false && (tier==='all'||p.tier===tier)})
+      .forEach(function(p){
+        var o=document.createElement('option');
+        o.value=p.id; o.textContent=p.title+' — '+p.tierLabel;
+        progSel.appendChild(o);
+      });
+  }
+  fillPrograms('all');
+  document.querySelectorAll('.seg__b').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.seg__b').forEach(function(x){x.classList.remove('is-on')});
+      b.classList.add('is-on'); fillPrograms(b.dataset.tier); quote();
+    });
+  });
+
+  // preselect from ?program=
+  var qp=new URLSearchParams(location.search).get('program');
+  if(qp){ progSel.value=qp; }
+
+  // The page renders from the build-time seed, then the data layer fetches the
+  // live published set. Rebuild the picker if it arrives, preserving whatever
+  // the user already chose so their selection is never silently swapped.
+  window.addEventListener('astc:data', function(e){
+    DATA = e.detail;
+    var keep = progSel.value;
+    var tier = (document.querySelector('.seg__b.is-on')||{}).dataset;
+    fillPrograms(tier && tier.tier ? tier.tier : 'all');
+    if(keep) progSel.value = keep;
+    quote();
+  });
+
+  // ---- live fee ----------------------------------------------------------
+  function currentProgram(){ return DATA.programs.find(function(p){return p.id===progSel.value}); }
+  function quote(){
+    var p=currentProgram(), who=document.getElementById('applicant').value;
+    var grp=document.getElementById('group').checked;
+    var gf=document.getElementById('group-field');
+    gf.style.display = (who==='ptut' && (!p || p.tier==='short')) ? '' : 'none';
+    if(!p){ document.getElementById('q-fee').textContent='—'; hint.textContent=''; document.getElementById('q-note-row').hidden=true; return; }
+    hint.textContent = p.tierLabel+' · '+p.duration+' · '+p.recognition;
+    var fee, note='';
+    if(p.fee){ fee=p.fee; }
+    else {
+      fee=FEE[who]||7500;
+      if(who==='ptut'&&grp){ fee=5500; note='Group of three rate applied — you save '+fmt(1000)+' each.'; }
+      if(who==='faculty'){ note='Faculty places are reserved on every short course — apply through your department.'; }
+    }
+    document.getElementById('q-fee').textContent=fmt(fee);
+    document.getElementById('q-note-row').hidden=!note;
+    document.getElementById('q-note').textContent=note;
+  }
+  ['program','applicant','group'].forEach(function(id){
+    document.getElementById(id).addEventListener('change',function(){quote();save();});
+  });
+  quote();
+
+  // ---- char counter ------------------------------------------------------
+  var goal=document.getElementById('goal');
+  goal.addEventListener('input',function(){document.getElementById('goal-count').textContent=goal.value.length;});
+
+  // ---- validation --------------------------------------------------------
+  function showErr(el,errId,bad){
+    var p=document.getElementById(errId);
+    if(p) p.hidden=!bad;
+    if(el) el.setAttribute('aria-invalid',bad?'true':'false');
+    return !bad;
+  }
+  function validate(n){
+    var ok=true;
+    if(n===1){ ok = showErr(progSel,'program-err',!progSel.value) && ok; }
+    if(n===2){
+      var fn=document.getElementById('fname'), em=document.getElementById('email'), ph=document.getElementById('phone');
+      ok = showErr(fn,'fname-err',fn.value.trim().length<2) && ok;
+      ok = showErr(em,'email-err',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) && ok;
+      ok = showErr(ph,'phone-err',ph.value.replace(/\D/g,'').length<10) && ok;
+    }
+    if(n===3){
+      var lvl=f.querySelector('input[name=level]:checked');
+      ok = showErr(null,'level-err',!lvl) && ok;
+      var lap=document.getElementById('laptop');
+      ok = showErr(lap,null,!lap.value) && ok;
+    }
+    if(n===4){
+      var t=document.getElementById('terms');
+      ok = showErr(t,'terms-err',!t.checked) && ok;
+    }
+    return ok;
+  }
+
+  // ---- step machine ------------------------------------------------------
+  function go(n){
+    var back = n < step;
+    step=n;
+    document.querySelectorAll('.step').forEach(function(s){
+      var on = +s.dataset.s===n;
+      s.classList.remove('enter-fwd','enter-back');
+      if(on){
+        // Seed the offset in the same frame the step becomes visible, then
+        // clear it on the next frame so the transition has somewhere to run
+        // from. Without the double rAF the element is already at rest by the
+        // time the browser computes styles and nothing animates.
+        s.classList.add(back?'enter-back':'enter-fwd','is-on');
+        requestAnimationFrame(function(){requestAnimationFrame(function(){
+          s.classList.remove('enter-fwd','enter-back');
+        })});
+      } else {
+        s.classList.remove('is-on');
+      }
+    });
+    document.querySelectorAll('.steps li').forEach(function(li){
+      var i=+li.dataset.s;
+      li.classList.toggle('is-on',i===n);
+      li.classList.toggle('done',i<n);
+    });
+    document.getElementById('back').hidden = n===1;
+    document.getElementById('next').hidden = n===MAX;
+    document.getElementById('submit').hidden = n!==MAX;
+    if(n===MAX) buildReview();
+    window.scrollTo({top:document.querySelector('.form-wrap').offsetTop-90,behavior:'smooth'});
+  }
+  document.getElementById('next').addEventListener('click',function(){ if(validate(step)) { save(); go(Math.min(step+1,MAX)); } });
+  document.getElementById('back').addEventListener('click',function(){ go(Math.max(step-1,1)); });
+
+  // ---- review ------------------------------------------------------------
+  var LABELS={program:'Program',applicant:'You are',fee:'Fee',fname:'Name',email:'Email',
+              phone:'Phone',dept:'Department',semester:'Year',level:'Experience',laptop:'Laptop',goal:'Goal',hear:'Heard via'};
+  var WHO={ptut:'PTUT student',outside:'Student elsewhere',pro:'Industry professional',faculty:'PTUT faculty'};
+  var LVL={none:'Complete beginner',some:'Some exposure',working:'Working knowledge',pro:'Professional'};
+  function buildReview(){
+    var p=currentProgram(), r=document.getElementById('review'); r.innerHTML='';
+    var lvl=f.querySelector('input[name=level]:checked');
+    var rows=[['program',p?p.title:'—'],['applicant',WHO[document.getElementById('applicant').value]],
+              ['fee',document.getElementById('q-fee').textContent],
+              ['fname',document.getElementById('fname').value],['email',document.getElementById('email').value],
+              ['phone',document.getElementById('phone').value],
+              ['dept',document.getElementById('dept').value||'—'],['semester',document.getElementById('semester').value||'—'],
+              ['level',lvl?LVL[lvl.value]:'—'],['laptop',document.getElementById('laptop').value==='yes'?'Bringing my own':'Needs a lab machine'],
+              ['goal',document.getElementById('goal').value||'—'],['hear',document.getElementById('hear').value||'—']];
+    rows.forEach(function(kv){
+      var d=document.createElement('div');
+      d.innerHTML='<dt>'+LABELS[kv[0]]+'</dt><dd>'+String(kv[1]).replace(/</g,'&lt;')+'</dd>';
+      r.appendChild(d);
+    });
+  }
+
+  // ---- draft persistence -------------------------------------------------
+  var savedEl=document.getElementById('saved'), t;
+  function save(){
+    var o={};
+    new FormData(f).forEach(function(v,k){o[k]=v});
+    var lvl=f.querySelector('input[name=level]:checked'); if(lvl) o.level=lvl.value;
+    try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){}
+    savedEl.hidden=false; savedEl.classList.add('show');
+    clearTimeout(t); t=setTimeout(function(){savedEl.classList.remove('show')},1600);
+  }
+  f.addEventListener('input',function(){clearTimeout(t);t=setTimeout(save,600)});
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    Object.keys(d).forEach(function(k){
+      var el=f.elements[k]; if(!el) return;
+      if(k==='level'){ var r=f.querySelector('input[name=level][value="'+d[k]+'"]'); if(r) r.checked=true; return; }
+      if(el.type==='checkbox'){ el.checked=!!d[k]; } else { el.value=d[k]; }
+    });
+    if(qp) progSel.value=qp;
+    quote();
+  }catch(e){}
+
+  // ---- submit ------------------------------------------------------------
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!validate(4)) return;
+    var p=currentProgram();
+    var lvl=f.querySelector('input[name=level]:checked');
+    var btn=document.getElementById('submit');
+    var body={
+      kind:'enrolment',
+      name:document.getElementById('fname').value,
+      email:document.getElementById('email').value,
+      phone:document.getElementById('phone').value,
+      targetId:p?p.id:'', targetName:p?p.title:'',
+      fee:document.getElementById('q-fee').textContent,
+      payload:{
+        applicant:document.getElementById('applicant').value,
+        group:document.getElementById('group').checked?'yes':'no',
+        cnic:document.getElementById('cnic').value,
+        department:document.getElementById('dept').value,
+        year:document.getElementById('semester').value,
+        experience:lvl?lvl.value:'',
+        laptop:document.getElementById('laptop').value,
+        goal:document.getElementById('goal').value,
+        heardVia:document.getElementById('hear').value
+      }
+    };
+
+    btn.disabled=true; btn.textContent='Submitting…';
+    fetch('/api/submissions',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(!res.ok) throw new Error(res.j && res.j.detail || res.j && res.j.error || 'Submission failed');
+        try{ localStorage.removeItem(KEY); }catch(e){}
+        document.getElementById('done-prog').textContent=body.targetName;
+        document.getElementById('done-mail').textContent=body.email;
+        f.hidden=true; document.querySelector('.steps').hidden=true;
+        document.getElementById('done').hidden=false;
+        window.scrollTo({top:0,behavior:'smooth'});
+      })
+      .catch(function(err){
+        // Keep the user's answers on screen — losing four steps of typing to a
+        // network blip is the worst thing this form could do.
+        btn.disabled=false; btn.textContent='Submit enrolment';
+        var box=document.getElementById('submit-err');
+        if(!box){
+          box=document.createElement('p'); box.className='err'; box.id='submit-err';
+          box.style.marginTop='12px';
+          document.querySelector('.nav-row').insertAdjacentElement('beforebegin',box);
+        }
+        box.hidden=false;
+        box.textContent='Could not submit: '+err.message+' — your answers are saved, please try again.';
+      });
+  });
+})();
+</script>
